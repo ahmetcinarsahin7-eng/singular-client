@@ -1,0 +1,37 @@
+appId: net.singularclient.launcher
+productName: SINGULAR CLIENT
+copyright: SINGULAR CLIENT
+directories:
+  output: release
+files:
+  - dist/**/*
+  - "!dist/**/*.map"
+  - assets/**/*
+  - package.json
+win:
+  target: [{ target: nsis, arch: [x64] }]
+  icon: assets/icon.png
+  artifactName: SingularClient-Setup-${version}.${ext}
+mac:
+  target:
+    - { target: dmg, arch: [x64, arm64] }
+    - { target: zip, arch: [x64, arm64] }
+  icon: assets/icon.png
+  category: public.app-category.games
+  # No Apple Developer certificate, so the app ships unsigned. Users bypass Gatekeeper
+  # with right-click → Open (see website instructions). CI disables signing discovery.
+  identity: null
+  artifactName: SingularClient-${version}-${arch}.${ext}
+dmg:
+  title: SINGULAR CLIENT
+  artifactName: SingularClient-${version}-${arch}.${ext}
+# One-click installer (like Discord / Lunar Client): no "all users or just me" page,
+# no admin prompt — installs for the current user and starts the launcher when done.
+nsis:
+  oneClick: true
+  perMachine: false
+  runAfterFinish: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: SINGULAR CLIENT
+  deleteAppDataOnUninstall: false

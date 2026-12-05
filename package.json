@@ -1,0 +1,34 @@
+{
+  "name": "singular-client",
+  "productName": "SINGULAR CLIENT",
+  "version": "0.5.0",
+  "description": "SINGULAR CLIENT — Minecraft launcher ve oyun içi istemci",
+  "main": "dist/main/main.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "dev:web": "node build.mjs && node --import tsx src/dev/server.ts",
+    "start": "node build.mjs && electron .",
+    "dist": "node build.mjs --prod && electron-builder",
+    "publish": "node scripts/publish.mjs",
+    "dist:win": "node build.mjs --prod && electron-builder --win nsis --x64",
+    "dist:mac": "node build.mjs --prod && electron-builder --mac"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}
