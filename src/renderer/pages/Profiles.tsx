@@ -8,7 +8,8 @@ import { shortVersion } from '../state';
 import { t } from '../i18n';
 
 export function Profiles() {
-  const { profiles, games, run, reload, settings } = useNova();
+  const { profiles, games, run, reload, settings, go, setSelectedProfileId } = useNova();
+  const open = (p: Profile) => { setSelectedProfileId(p.id); go('profile'); };
   const [creating, setCreating] = useState(false);
   const [editing, setEditing] = useState<Profile>();
   const [deleting, setDeleting] = useState<Profile>();
@@ -38,19 +39,25 @@ export function Profiles() {
             const g = games[p.id];
             return (
               <div key={p.id} className="profile-card">
-                <div className="row">
-                  <div className="version-cube">{shortVersion(p.versionId)}</div>
-                  <div className="grow">
-                    <div className="title ellipsis">{p.name}</div>
-                    <div className="dim small">Minecraft {p.versionId} · {p.loader.type === 'vanilla' ? 'Vanilla' : p.loader.type}</div>
+                <div className="profile-open" role="button" tabIndex={0}
+                  title={t('Profili aç')}
+                  onClick={() => open(p)}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(p); } }}>
+                  <div className="row">
+                    <div className="version-cube">{shortVersion(p.versionId)}</div>
+                    <div className="grow">
+                      <div className="title ellipsis">{p.name}</div>
+                      <div className="dim small">Minecraft {p.versionId} · {p.loader.type === 'vanilla' ? 'Vanilla' : p.loader.type}</div>
+                    </div>
+                    {g?.state === 'running' && <span className="badge ok">{t('Çalışıyor')}</span>}
+                    {g?.state === 'preparing' && <span className="badge accent">{t('Hazırlanıyor')}</span>}
+                    <Icon.chevron className="profile-open-chev" />
                   </div>
-                  {g?.state === 'running' && <span className="badge ok">{t('Çalışıyor')}</span>}
-                  {g?.state === 'preparing' && <span className="badge accent">{t('Hazırlanıyor')}</span>}
-                </div>
-                <div className="row small muted" style={{ gap: 16 }}>
-                  <span className="row" style={{ gap: 4 }}><Icon.clock className="" /> {fmtDuration(p.totalPlaySeconds)}</span>
-                  <span>{fmtRelative(p.lastPlayedAt)}</span>
-                  <span>{((p.memoryMb ?? settings?.defaultMemoryMb ?? 0) / 1024).toFixed(1)} GB</span>
+                  <div className="row small muted" style={{ gap: 16 }}>
+                    <span className="row" style={{ gap: 4 }}><Icon.clock className="" /> {fmtDuration(p.totalPlaySeconds)}</span>
+                    <span>{fmtRelative(p.lastPlayedAt)}</span>
+                    <span>{((p.memoryMb ?? settings?.defaultMemoryMb ?? 0) / 1024).toFixed(1)} GB</span>
+                  </div>
                 </div>
                 <div className="actions">
                   <button className="btn sm primary" disabled={!!g && g.state !== 'exited'} onClick={() => run(() => api.launchProfile(p.id))}><Icon.play /> {t('Oyna')}</button>

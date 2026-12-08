@@ -1,7 +1,7 @@
 import { ReactNode, useEffect, useState } from 'react';
-import type { Settings as S } from '../../shared/types';
+import type { Settings as S, UpdateInfo } from '../../shared/types';
 import { api } from '../api';
-import { Alert, JavaSelect, MemoryField, Switch } from '../components';
+import { Alert, JavaSelect, MemoryField, Spinner, Switch } from '../components';
 import { Icon } from '../icons';
 import { useNova } from '../state';
 import { LANGUAGES, t } from '../i18n';
@@ -10,7 +10,7 @@ import { SecuritySettings } from '../gates';
 
 const SECTIONS = [
   ['general', 'Genel'], ['java', 'Java ve performans'], ['folders', 'Klasörler'], ['downloads', 'İndirmeler'],
-  ['accounts', 'API anahtarları'], ['security', 'Güvenlik'], ['integrations', 'Entegrasyonlar'], ['about', 'Hakkında'],
+  ['accounts', 'API anahtarları'], ['security', 'Güvenlik'], ['integrations', 'Entegrasyonlar'], ['updates', 'Güncellemeler'], ['about', 'Hakkında'],
 ] as const;
 
 function Row({ title, desc, children }: { title: string; desc?: ReactNode; children: ReactNode }) {
@@ -23,6 +23,20 @@ export function Settings() {
   const [info, setInfo] = useState<{ version: string; platform: string; dataDir: string }>();
   const [cfKey, setCfKey] = useState('');
   const [discordId, setDiscordId] = useState('');
+  const [checking, setChecking] = useState(false);
+  const [installing, setInstalling] = useState(false);
+  const [upd, setUpd] = useState<UpdateInfo | null | undefined>(undefined); // undefined=not checked, null=up to date
+  const checkUpdate = async () => {
+    setChecking(true);
+    const r = await run(async () => ({ v: await api.checkForUpdate() }));
+    if (r) setUpd(r.v);
+    setChecking(false);
+  };
+  const installUpdate = async () => {
+    setInstalling(true);
+    await run(() => api.downloadAndInstallUpdate());
+    setInstalling(false);
+  };
   useEffect(() => { if (settings) setDiscordId(settings.discordAppId); }, [settings?.discordAppId]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { void api.appInfo().then(setInfo); }, []);
   if (!settings) return null;
@@ -96,13 +110,29 @@ export function Settings() {
                 <button className="btn" onClick={() => save({ discordAppId: discordId.trim() }, t('Discord kimliği kaydedildi.'))}>{t('Kaydet')}</button></div>
               <span className="hint">{t('discord.com/developers/applications adresinde bir uygulama oluşturup kimliğini buraya girin. Uygulamanın adı, Discord’da “Oynuyor” yazısının yanında görünür.')}</span>
             </div>
-            <Row title="Otomatik güncelleme" desc="Tercih kaydedilir; güncelleme sistemi v1.0 aşamasında etkinleşir."><Switch checked={settings.autoUpdate} onChange={(v) => save({ autoUpdate: v })} /></Row>
+          </>}
+          {section === 'updates' && info && <>
+            <div className="setting">
+              <div className="txt">
+                <b>Singular Client v{info.version}</b>
+                <span>{upd === undefined ? t('Güncellemeleri kontrol edin.') : upd === null ? t('En son sürümü kullanıyorsunuz.') : t('Yeni sürüm hazır: v{v}', { v: upd.version })}</span>
+              </div>
+              <div className="ctl">
+                {upd ? (
+                  <button className="btn primary" disabled={installing} onClick={installUpdate}>{installing ? <><Spinner /> {t('İndiriliyor…')}</> : <><Icon.download /> {t('Güncelle')}</>}</button>
+                ) : (
+                  <button className="btn" disabled={checking} onClick={checkUpdate}>{checking ? <><Spinner /> {t('Kontrol ediliyor…')}</> : <><Icon.refresh /> {t('Kontrol et')}</>}</button>
+                )}
+              </div>
+            </div>
+            <Row title="Otomatik indir" desc="Yeni sürümü arka planda indirir; kurmadan önce yine sorar."><Switch checked={settings.autoUpdate} onChange={(v) => save({ autoUpdate: v })} /></Row>
+            {upd?.notes && <div className="field" style={{ paddingTop: 12 }}><label>{t('Sürüm notları')}</label><div className="mono small" style={{ whiteSpace: 'pre-wrap', opacity: 0.85 }}>{upd.notes}</div></div>}
           </>}
           {section === 'security' && <SecuritySettings />}
           {section === 'about' && info && <>
-            <Row title="SINGULAR CLIENT" desc={`${t('Sürüm')} ${info.version} · ${info.platform}`}><img src="logo.svg" width={40} alt="" /></Row>
+            <Row title="Singular Client" desc={`${t('Sürüm')} ${info.version} · ${info.platform}`}><img src="logo.svg" width={40} alt="" /></Row>
             <Row title="Veri klasörü" desc={<span className="mono">{info.dataDir}</span>}><span /></Row>
-            <div style={{ paddingTop: 14 }}><Alert kind="info">{t("SINGULAR CLIENT, Mojang veya Microsoft ile bağlantılı değildir. Minecraft, Mojang AB'nin ticari markasıdır.")}</Alert></div>
+            <div style={{ paddingTop: 14 }}><Alert kind="info">{t("Singular Client, Mojang veya Microsoft ile bağlantılı değildir. Minecraft, Mojang AB'nin ticari markasıdır.")}</Alert></div>
           </>}
         </div>
       </div>

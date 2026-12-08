@@ -5,6 +5,7 @@ import { Accounts } from './pages/Accounts';
 import { Downloads } from './pages/Downloads';
 import { Home } from './pages/Home';
 import { Profiles } from './pages/Profiles';
+import { ProfileDetail } from './pages/ProfileDetail';
 import { ContentBrowser } from './pages/Content';
 import { InGameMods } from './pages/InGameMods';
 import { Shop } from './pages/Shop';
@@ -49,7 +50,7 @@ function Rail() {
   };
   return (
     <aside className="rail">
-      <div className="rail-brand" onClick={() => go('home')} data-tip="SINGULAR CLIENT"><img src="logo.svg" alt="" /></div>
+      <div className="rail-brand" onClick={() => go('home')} data-tip="Singular Client"><img src="logo.svg" alt="" /></div>
       <div className="rail-group">{NAV.map(item)}</div>
       <div className="rail-spacer" />
       <div className="rail-group">{SYSTEM.map(item)}</div>
@@ -73,12 +74,13 @@ function Shell() {
   else if (!lock.passwordPrompted) gate = <PasswordPrompt />;
   if (gate) {
     const key = !booted || !lock ? 'splash' : lock.locked ? 'lock' : accounts.length === 0 ? 'welcome' : 'password';
-    return <><div className="titlebar">SINGULAR CLIENT</div><div className="screen" key={key}>{gate}</div><Toasts /></>;
+    return <><div className="titlebar">Singular Client</div><div className="screen" key={key}>{gate}</div><Toasts /></>;
   }
   let view;
   switch (page) {
     case 'home': view = <Home />; break;
     case 'profiles': view = <Profiles />; break;
+    case 'profile': view = <ProfileDetail />; break;
     case 'versions': view = <Versions />; break;
     case 'downloads': view = <Downloads />; break;
     case 'accounts': view = <Accounts />; break;
@@ -93,7 +95,7 @@ function Shell() {
   }
   return (
     <>
-      <div className="titlebar">SINGULAR CLIENT</div>
+      <div className="titlebar">Singular Client</div>
       <div className="app screen">
         <Rail />
         <main className="main" key={page}>{view}</main>

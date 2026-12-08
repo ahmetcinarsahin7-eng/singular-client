@@ -68,7 +68,7 @@ export function Welcome() {
 
   return (
     <GateFrame>
-      <h1 className="gate-title">{t('SINGULAR CLIENT’a hoş geldin')}</h1>
+      <h1 className="gate-title">{t('Singular Client’a hoş geldin')}</h1>
       <p className="gate-sub">{t('Devam etmek için Microsoft hesabınla giriş yap. Şifren SINGULAR’a hiç girilmez; giriş Microsoft’un kendi sayfasında yapılır.')}</p>
 
       {!code && (
@@ -144,7 +144,7 @@ export function PasswordPrompt() {
       <h1 className="gate-title">{name ? t('Hoş geldin, {name}!', { name }) : t('Giriş yapıldı!')}</h1>
       {mode === 'ask' ? (
         <>
-          <p className="gate-sub">{t('Launcher’a şifre eklemek ister misin? Şifre eklersen SINGULAR CLIENT her açıldığında önce şifreni sorar; bilgisayarı paylaşıyorsan hesabını korur.')}</p>
+          <p className="gate-sub">{t('Launcher’a şifre eklemek ister misin? Şifre eklersen Singular Client her açıldığında önce şifreni sorar; bilgisayarı paylaşıyorsan hesabını korur.')}</p>
           <div className="col" style={{ gap: 10 }}>
             <button className="btn primary gate-btn" onClick={() => setMode('set')}><Icon.lock /> {t('Evet, şifre ekle')}</button>
             <button className="btn gate-btn" onClick={skip}>{t('Hayır, şifresiz devam et')}</button>
@@ -153,7 +153,7 @@ export function PasswordPrompt() {
         </>
       ) : (
         <>
-          <p className="gate-sub">{t('Launcher şifreni belirle. Bu şifre yalnızca bu bilgisayarda, SINGULAR CLIENT’ı açmak için kullanılır.')}</p>
+          <p className="gate-sub">{t('Launcher şifreni belirle. Bu şifre yalnızca bu bilgisayarda, Singular Client’ı açmak için kullanılır.')}</p>
           <PasswordFields onSubmit={set} busy={busy} submitLabel={t('Şifreyi kaydet')} />
           <button className="btn ghost sm" style={{ marginTop: 8 }} onClick={() => setMode('ask')}>{t('Geri')}</button>
         </>
@@ -185,7 +185,7 @@ export function LockScreen() {
   return (
     <GateFrame>
       <div className="gate-check lock"><Icon.lock /></div>
-      <h1 className="gate-title">{t('SINGULAR CLIENT kilitli')}</h1>
+      <h1 className="gate-title">{t('Singular Client kilitli')}</h1>
       <p className="gate-sub">{t('Devam etmek için launcher şifreni gir.')}</p>
       <form className="col" style={{ gap: 10 }} onSubmit={unlock} key={shake}>
         <input className={`input gate-input ${shake ? 'shake' : ''}`} type="password" autoFocus autoComplete="current-password" placeholder={t('Şifre')} value={pw} onChange={(e) => setPw(e.target.value)} />
@@ -221,7 +221,7 @@ export function SecuritySettings() {
   return (
     <div style={{ padding: '14px 0' }}>
       <div className="setting" style={{ paddingTop: 0 }}>
-        <div className="txt"><b>{t('Launcher şifresi')}</b><span>{lock.enabled ? t('Açık — SINGULAR CLIENT her açılışta şifre sorar.') : t('Kapalı — launcher şifre sormadan açılır.')}</span></div>
+        <div className="txt"><b>{t('Launcher şifresi')}</b><span>{lock.enabled ? t('Açık — Singular Client her açılışta şifre sorar.') : t('Kapalı — launcher şifre sormadan açılır.')}</span></div>
         <div className="ctl">
           {lock.enabled
             ? <><button className="btn sm" onClick={() => setMode('change')}>{t('Şifreyi değiştir')}</button><button className="btn sm danger" onClick={() => setMode('remove')}>{t('Kaldır')}</button></>

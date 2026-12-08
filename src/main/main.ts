@@ -39,7 +39,7 @@ function createWindow() {
     minWidth: 1024,
     minHeight: 640,
     backgroundColor: '#07040d',
-    title: 'SINGULAR CLIENT',
+    title: 'Singular Client',
     icon: join(__dirname, '..', '..', 'assets', 'icon.png'),
     titleBarStyle: 'hidden',
     titleBarOverlay: { color: '#07040d', symbolColor: '#c4b5fd', height: 36 },

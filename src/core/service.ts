@@ -115,7 +115,7 @@ export class NovaService implements NovaApi {
       state: DISCORD_TAGLINE,
       startTimestamp: playing ? Date.parse(playing.session.startedAt) : this.launcherStartedAt,
       largeImageKey: 'logo',
-      largeImageText: 'SINGULAR CLIENT',
+      largeImageText: 'Singular Client',
     });
   }
 
@@ -187,7 +187,7 @@ export class NovaService implements NovaApi {
   // ---------- app & settings ----------
 
   async appInfo() {
-    return { name: 'SINGULAR CLIENT', version: this.opts.host.appVersion, platform: `${process.platform}-${process.arch}`, dataDir: this.opts.dataDir };
+    return { name: 'Singular Client', version: this.opts.host.appVersion, platform: `${process.platform}-${process.arch}`, dataDir: this.opts.dataDir };
   }
 
   async getSettings(): Promise<Settings> {

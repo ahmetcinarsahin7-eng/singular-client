@@ -72,22 +72,6 @@ export function InGameMods() {
 
   const shown = useMemo(() => cat === 'all' ? FEATURES : FEATURES.filter((f) => f.cat === cat), [cat]);
 
-  const hudInstalled = installed.has('singular-hud');
-  const [hudBusy, setHudBusy] = useState(false);
-  useEffect(() => {
-    if (!profile) return;
-    api.listContent(profile.id).then((list) => {
-      if (list.some((c) => c.projectId === 'singular-ingame')) setInstalled((s) => new Set(s).add('singular-hud'));
-    }).catch(() => {});
-  }, [profile?.id]);
-  const installHud = async () => {
-    if (!profile) return;
-    setHudBusy(true);
-    const r = await run(() => api.installSingularHud(profile.id));
-    if (r) { toast(t('Singular HUD kuruldu (v{v}).', { v: r.version }), 'ok'); setInstalled((s) => new Set(s).add('singular-hud')); }
-    setHudBusy(false);
-  };
-
   const installFeature = async (f: Feature) => {
     if (!profile) return;
     setBusy(f.id);
@@ -122,23 +106,6 @@ export function InGameMods() {
       {needsLoader && (
         <div className="alert warn" style={{ marginBottom: 14 }}><Icon.alert />
           <div>{t('Bu profil Vanilla. Oyun içi modlar için önce Fabric veya Quilt ekleyin.')} <button className="btn sm" style={{ marginLeft: 8 }} onClick={() => go('profiles')}>{t('Profili düzenle')}</button></div>
-        </div>
-      )}
-
-      {(cat === 'all' || cat === 'hud') && (
-        <div className={`hud-hero ${hudInstalled ? 'on' : ''}`}>
-          <div className="hud-hero-badge"><Icon.eye /></div>
-          <div className="grow">
-            <div className="hud-hero-title">Singular HUD <span className="hud-hero-tag">{t('kendi modumuz')}</span></div>
-            <div className="hud-hero-desc">{t('FPS, koordinatlar, CPS ve zoom — tek tıkla profiline kurulan kendi oyun içi modumuz.')}</div>
-          </div>
-          {hudInstalled ? (
-            <button className="btn sm ok-pill" disabled><Icon.check /> {t('KURULU')}</button>
-          ) : (
-            <button className="btn primary" disabled={!profile || needsLoader || hudBusy} onClick={installHud}>
-              {hudBusy ? <><Spinner /> {t('Kuruluyor…')}</> : <><Icon.download /> {t('KUR')}</>}
-            </button>
-          )}
         </div>
       )}
 

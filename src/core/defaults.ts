@@ -9,7 +9,7 @@ export const DEFAULT_MS_CLIENT_ID = '89096346-66e6-46e4-a597-4ff563d8ac4d';
 
 /**
  * DEFAULT_DISCORD_APP_ID: the Application ID from discord.com/developers/applications.
- * The name of that Discord application is what friends see after "Playing" (e.g. "SINGULAR CLIENT"),
+ * The name of that Discord application is what friends see after "Playing" (e.g. "Singular Client"),
  * and an art asset named "logo" uploaded under Rich Presence → Art Assets becomes the large image.
  */
 export const DEFAULT_DISCORD_APP_ID = '1577743439297253587';

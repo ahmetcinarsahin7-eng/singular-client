@@ -55,7 +55,7 @@ export function Home() {
         <div className="skin-stage"><Skin3D src={skin} /></div>
         <div className="hero-body">
           <div>
-            <div className="hero-greet">{active ? t('Tekrar hoş geldin') : 'SINGULAR CLIENT'}</div>
+            <div className="hero-greet">{active ? t('Tekrar hoş geldin') : 'Singular Client'}</div>
             <h1 className="hero-name">{active?.username ?? t('Hesap eklenmedi')}</h1>
             {!active
               ? <div className="muted" style={{ marginTop: 6 }}>{t('Oynamak için bir Microsoft hesabı ekleyin.')} <button className="btn sm" style={{ marginLeft: 8 }} onClick={() => go('accounts')}><Icon.user /> {t('Hesap ekle')}</button></div>
