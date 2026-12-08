@@ -1,5 +1,24 @@
 # Sürüm notları
 
+## 0.5.6 — 8 Aralık 2026
+- Ana ekrandaki karakter artık 3D ve mouse ile döndürülebilir (boştayken hafif sallanır); giriş öncesi varsayılan avatar gösterilir
+
+## 0.5.5 — 8 Aralık 2026
+- Düzeltme: Profil oluşturma ekranındaki yükleyici metni güncellendi (Fabric/Quilt zaten profili düzenleyerek eklenebiliyor)
+
+## 0.5.4 — 8 Aralık 2026
+- Düzeltme: Ayarlar menüsü sekmeleri temaya uygun şekilde yeniden stillendi (düz gri görünüyordu)
+
+## 0.5.3 — 8 Aralık 2026
+- Düzeltme: Mod/shader/resource pack ikonları artık görünüyor (güvenlik politikası uzak görselleri engelliyordu)
+
+## 0.5.2 — 6 Aralık 2026
+- Mağaza'ya kurucuya özel "Genesis" rütbesi eklendi (prizmatik rozet + aura, her şey kilitsiz, satın alınamaz)
+
+## 0.5.1 — 6 Aralık 2026
+- Yeni Mağaza sayfası (kozmik/fizik temalı): rütbeler (Photon, Quark, Higgs, Dark Matter, Singularity) + cosmetic kataloğu (pelerin/iz/emote)
+- Launcher'ın mağazası web sitesindekiyle aynı; satın alma backend'i gelene kadar butonlar "Yakında"
+
 ## 0.5.0 — 5 Aralık 2026
 - macOS desteği: Apple Silicon (arm64) ve Intel (x64) için .dmg kurulumları
 - GitHub Actions ile Windows + macOS otomatik derleme ve release (tek tag ile)

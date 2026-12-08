@@ -4,7 +4,7 @@ import { api, onNovaEvent } from './api';
 import { locale, setLang, t, tCore } from './i18n';
 import { applyTheme } from './themes';
 
-export type Page = 'home' | 'profiles' | 'versions' | 'mods' | 'ingame' | 'modpacks' | 'shaders' | 'resourcepacks' | 'downloads' | 'accounts' | 'settings';
+export type Page = 'home' | 'profiles' | 'versions' | 'mods' | 'ingame' | 'modpacks' | 'shaders' | 'resourcepacks' | 'shop' | 'downloads' | 'accounts' | 'settings';
 
 export interface GameState { state: 'preparing' | 'running' | 'exited'; message?: string; code?: number | null }
 interface Toast { id: number; text: string; kind: 'ok' | 'err' | 'info' }

@@ -2,7 +2,7 @@
 
 Minecraft: Java Edition için launcher ve (yakında) oyun içi istemci. Electron + React + TypeScript.
 
-> **Durum: v0.5.0 (geliştirme sürümü).** Sürüm sistemi, indirme yöneticisi, Microsoft hesabı, Java yönetimi, kurulum ve Minecraft başlatma kodlandı ve testlerden geçti. Modlar, modpack'ler, shader'lar, oyun içi modlar ve HUD Editor sonraki aşamalarda. Ayrıntılar: [`docs/STATUS.md`](docs/STATUS.md), mimari: [`docs/PLAN.md`](docs/PLAN.md).
+> **Durum: v0.5.6 (geliştirme sürümü).** Sürüm sistemi, indirme yöneticisi, Microsoft hesabı, Java yönetimi, kurulum ve Minecraft başlatma kodlandı ve testlerden geçti. Modlar, modpack'ler, shader'lar, oyun içi modlar ve HUD Editor sonraki aşamalarda. Ayrıntılar: [`docs/STATUS.md`](docs/STATUS.md), mimari: [`docs/PLAN.md`](docs/PLAN.md).
 
 ## Gereksinimler
 

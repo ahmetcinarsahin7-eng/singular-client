@@ -1,7 +1,7 @@
 {
   "name": "singular-client",
   "productName": "SINGULAR CLIENT",
-  "version": "0.5.0",
+  "version": "0.5.6",
   "description": "SINGULAR CLIENT — Minecraft launcher ve oyun içi istemci",
   "main": "dist/main/main.js",
   "private": true,

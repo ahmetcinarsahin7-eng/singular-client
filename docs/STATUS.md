@@ -1,6 +1,6 @@
 # SINGULAR CLIENT — Durum ve Devir Notları
 
-Son güncelleme: 2 Aralık 2026 · Sürüm **0.5.0**
+Son güncelleme: 2 Aralık 2026 · Sürüm **0.5.6**
 
 Yeni oturumda: önce bu dosyayı ve `docs/PLAN.md`'yi okuyun, `npm test` çalıştırın, sonra "Sıradaki iş" bölümünden devam edin. Baştan yazmayın.
 

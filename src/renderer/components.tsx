@@ -184,7 +184,7 @@ export function CreateProfileModal({ onClose, initialVersion }: { onClose(): voi
         <div className="field">
           <label>{t('Mod yükleyici')}</label>
           <select className="select" disabled><option>Vanilla</option></select>
-          <span className="hint">{t('Fabric, Forge, NeoForge ve Quilt kurulumu v0.5 aşamasında ekleniyor.')}</span>
+          <span className="hint">{t('Profili oluşturduktan sonra düzenleyip Fabric veya Quilt ekleyebilirsin. (Forge/NeoForge yakında)')}</span>
         </div>
       </div>
     </Modal>

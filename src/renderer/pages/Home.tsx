@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { NewsItem } from '../../shared/types';
 import { api } from '../api';
-import { Alert, CreateProfileModal, MemoryField, Skin, Spinner, useSkin } from '../components';
+import { Alert, CreateProfileModal, MemoryField, Spinner, useSkin } from '../components';
+import { Skin3D } from '../skin3d';
 import { Icon } from '../icons';
 import { fmtBytes, fmtDate, fmtDuration, fmtRelative, useNova } from '../state';
 import { shortVersion } from '../state';
@@ -51,7 +52,7 @@ export function Home() {
     <div className="page">
       <UpdateBanner />
       <section className="hero">
-        <div className="skin-stage"><Skin src={skin} scale={9} /></div>
+        <div className="skin-stage"><Skin3D src={skin} /></div>
         <div className="hero-body">
           <div>
             <div className="hero-greet">{active ? t('Tekrar hoş geldin') : 'SINGULAR CLIENT'}</div>

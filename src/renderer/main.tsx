@@ -7,6 +7,7 @@ import { Home } from './pages/Home';
 import { Profiles } from './pages/Profiles';
 import { ContentBrowser } from './pages/Content';
 import { InGameMods } from './pages/InGameMods';
+import { Shop } from './pages/Shop';
 import { Modpacks } from './pages/Modpacks';
 import { Settings } from './pages/Settings';
 import { Versions } from './pages/Versions';
@@ -26,6 +27,7 @@ const NAV: { id: Page; label: string; icon: keyof typeof Icon }[] = [
   { id: 'modpacks', label: "Modpack'ler", icon: 'box' },
   { id: 'shaders', label: "Shader'lar", icon: 'sun' },
   { id: 'resourcepacks', label: 'Resource Pack', icon: 'image' },
+  { id: 'shop', label: 'Mağaza', icon: 'bag' },
 ];
 const SYSTEM: typeof NAV = [
   { id: 'downloads', label: 'İndirmeler', icon: 'download' },
@@ -83,6 +85,7 @@ function Shell() {
     case 'settings': view = <Settings />; break;
     case 'mods': view = <ContentBrowser kind="mod" />; break;
     case 'ingame': view = <InGameMods />; break;
+    case 'shop': view = <Shop />; break;
     case 'shaders': view = <ContentBrowser kind="shader" />; break;
     case 'resourcepacks': view = <ContentBrowser kind="resourcepack" />; break;
     case 'modpacks': view = <Modpacks />; break;
